@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - ABC Brownie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Contact Us</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section>
+  <h2>Send us a message</h2>
+
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <input type="text" id="subject" placeholder="Subject" required>
+    <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <p id="formMessage"></p>
+</section>
+
+<footer>
+  <p>© 2026 ABC Brownie Shop</p>
+</footer>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // Initialize EmailJS with your user ID
+  (function(){
+    emailjs.init("bVNtWp642bPhp51DR"); // Replace with your EmailJS User ID
+  })();
+</script>
+
+<script>
+// FORM VALIDATION + EMAILJS SEND
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("contactForm");
+  const formMessage = document.getElementById("formMessage");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    // VALIDATION
+    const namePattern = /^[A-Za-z ]{3,}$/;
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/;
+
+    if (!name.match(namePattern)) {
+      formMessage.style.color = "red";
+      formMessage.innerText = "Enter a valid name (min 3 letters)";
+      return;
+    }
+
+    if (!email.match(emailPattern)) {
+      formMessage.style.color = "red";
+      formMessage.innerText = "Enter a valid email";
+      return;
+    }
+
+    if (subject.length < 3) {
+      formMessage.style.color = "red";
+      formMessage.innerText = "Subject must be at least 3 characters";
+      return;
+    }
+
+    if (message.length < 10) {
+      formMessage.style.color = "red";
+      formMessage.innerText = "Message must be at least 10 characters";
+      return;
+    }
+
+    // SEND EMAIL VIA EMAILJS
+    const templateParams = {
+      user_name: name,   // must match template variable {{user_name}}
+      user_email: email, // must match template variable {{user_email}}
+      user_subject: subject, // must match {{user_subject}}
+      user_message: message   // must match {{user_message}}
+    };
+
+    console.log("Sending data:", templateParams);
+
+    emailjs.send("service_rceurn5", "template_rlj4dmp", templateParams)
+      .then(function(response) {
+        console.log("SUCCESS!", response.status, response.text);
+        formMessage.style.color = "green";
+        formMessage.innerText = "Message sent successfully!";
+        form.reset();
+      }, function(error) {
+        console.error("FAILED!", error);
+        formMessage.style.color = "red";
+        formMessage.innerText = "Failed to send message. Check console for details.";
+      });
+  });
+});
+</script>
+
+</body>
+</html>

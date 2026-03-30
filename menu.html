@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Our Menu 🍰</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section>
+
+  <div class="menu-item">
+    <h3>Chocolate Brownie</h3>
+    <p>₹120</p>
+    <button onclick="addToCart('Chocolate Brownie',120)">Add to Cart</button>
+  </div>
+
+  <div class="menu-item">
+    <h3>Walnut Brownie</h3>
+    <p>₹150</p>
+    <button onclick="addToCart('Walnut Brownie',150)">Add to Cart</button>
+  </div>
+
+  <div class="menu-item">
+    <h3>Fudge Brownie</h3>
+    <p>₹180</p>
+    <button onclick="addToCart('Fudge Brownie',180)">Add to Cart</button>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 ABC Brownie Shop</p>
+</footer>
+
+<div class="cart-float" onclick="goToCart()">🛒</div>
+
+<script src="script.js"></script>
+</body>
+</html>

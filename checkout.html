@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - ABC Brownie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Checkout 💳</h1>
+</header>
+
+<section>
+  <form id="checkoutForm">
+
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="text" id="phone" placeholder="Phone Number" required>
+    <input type="text" id="address" placeholder="Delivery Address" required>
+
+    <!-- PAYMENT METHOD -->
+    <h3>Select Payment Method</h3>
+    <select id="payment">
+      <option value="">--Select--</option>
+      <option value="UPI">UPI</option>
+      <option value="Cash on Delivery">Cash on Delivery</option>
+    </select>
+
+    <!-- SCREENSHOT -->
+    <h3>Upload Payment Screenshot (for UPI)</h3>
+    <input type="file" id="screenshot" accept="image/*">
+
+    <button type="submit">Place Order</button>
+  </form>
+
+  <p id="orderMsg"></p>
+</section>
+
+<footer>
+  <p>© 2026 ABC Brownie Shop</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
